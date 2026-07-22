@@ -222,9 +222,16 @@ namespace pos點餐機
                 CreatOrderDetail();
 
             }
+            OrderItem orderItem = new OrderItem();
+            orderItem.Name = checkBox.Text.Split('$')[0];
+            orderItem.Price = int.Parse(checkBox.Text.Split('$')[1]);
+            orderItem.Quantity = (int)numericUpDown.Value;
+            Order.AddOrder(orderItem);
 
-
-
+            //7/14 HW: 現在我已經可以透過 Order.AddOrder(orderItem); 拿到資料流中
+            //完整明細的FlowlayoutPanel 。所以作業需要將整份panel 直接清空畫面後放上去
+            //並且拿掉 CreateOrderDetai
+            ///以上完成211~224可以刪減的程度
 
         }
 
@@ -266,8 +273,10 @@ namespace pos點餐機
 
         private void NumericUpDown_ValueChanged(object? sender, EventArgs e)
         {
+
             NumericUpDown numericUpDown = (NumericUpDown)sender;//跟as是一樣的，sender as NumericUpDown
             CheckBox checkBox = (CheckBox)numericUpDown.Tag;
+
 
             if (numericUpDown.Value > 0)
             {
@@ -280,6 +289,11 @@ namespace pos點餐機
                 checkBox.Checked = false;
                 CreatOrderDetail();
             }
+            OrderItem orderItem = new OrderItem();
+            orderItem.Name = checkBox.Text.Split('$')[0];
+            orderItem.Price = int.Parse(checkBox.Text.Split('$')[1]);
+            orderItem.Quantity = (int)numericUpDown.Value;
+            Order.AddOrder(orderItem);
         }
 
         private void CreatOrderDetail()
