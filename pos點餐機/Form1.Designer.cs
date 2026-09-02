@@ -74,28 +74,28 @@
             // 
             flowLayoutPanel1.Location = new Point(58, 50);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(450, 330);
+            flowLayoutPanel1.Size = new Size(397, 330);
             flowLayoutPanel1.TabIndex = 4;
             // 
             // flowLayoutPanel2
             // 
-            flowLayoutPanel2.Location = new Point(553, 51);
+            flowLayoutPanel2.Location = new Point(517, 51);
             flowLayoutPanel2.Name = "flowLayoutPanel2";
-            flowLayoutPanel2.Size = new Size(450, 330);
+            flowLayoutPanel2.Size = new Size(402, 330);
             flowLayoutPanel2.TabIndex = 4;
             // 
             // flowLayoutPanel3
             // 
             flowLayoutPanel3.Location = new Point(58, 443);
             flowLayoutPanel3.Name = "flowLayoutPanel3";
-            flowLayoutPanel3.Size = new Size(450, 330);
+            flowLayoutPanel3.Size = new Size(397, 330);
             flowLayoutPanel3.TabIndex = 4;
             // 
             // flowLayoutPanel4
             // 
-            flowLayoutPanel4.Location = new Point(553, 444);
+            flowLayoutPanel4.Location = new Point(517, 444);
             flowLayoutPanel4.Name = "flowLayoutPanel4";
-            flowLayoutPanel4.Size = new Size(450, 330);
+            flowLayoutPanel4.Size = new Size(402, 330);
             flowLayoutPanel4.TabIndex = 4;
             // 
             // label2
@@ -110,7 +110,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(553, 10);
+            label3.Location = new Point(517, 10);
             label3.Name = "label3";
             label3.Size = new Size(61, 30);
             label3.TabIndex = 2;
@@ -128,7 +128,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(553, 410);
+            label5.Location = new Point(517, 410);
             label5.Name = "label5";
             label5.Size = new Size(61, 30);
             label5.TabIndex = 6;
@@ -136,9 +136,9 @@
             // 
             // orderPanel
             // 
-            orderPanel.Location = new Point(1028, 12);
+            orderPanel.Location = new Point(970, 12);
             orderPanel.Name = "orderPanel";
-            orderPanel.Size = new Size(534, 705);
+            orderPanel.Size = new Size(592, 705);
             orderPanel.TabIndex = 7;
             // 
             // Form1

@@ -14,10 +14,10 @@ namespace pos點餐機
 
         public static FlowLayoutPanel AddOrder(OrderItem orderItem)
         {
-            //HW: 問G哥 LINQ的Any/Where/Frist/Last 這些是在幹嘛的 
+            //7/8HW: 問G哥 LINQ的Any/Where/Frist/Last 這些是在幹嘛的 
             // 理解完之後就可以嘗試把這段程式碼改成LINQ的寫法
             OrderItem item = null;
-            Orders.FirstOrDefault(x => x.Name == orderItem.Name);
+            item = Orders.FirstOrDefault(x => x.Name == orderItem.Name);
 
             //for (int i = 0; i < Orders.Count; i++)
             //{

@@ -208,25 +208,30 @@ namespace pos點餐機
             NumericUpDown numericUpDown = (NumericUpDown)checkBox.Tag;
             int price = int.Parse(checkBox.Text.Split('$')[1]);
 
+            //orderPanel.Controls.Clear();//已被下面MessageHandler取代
+
             if (checkBox.Checked == true)
             {
                 numericUpDown.Value = 1;
                 totalBox.Text = (int.Parse(totalBox.Text) + numericUpDown.Value * price).ToString();
-                CreatOrderDetail();
+
             }
             else
             {
                 numericUpDown.Value = 0;
 
                 totalBox.Text = (int.Parse(totalBox.Text) + numericUpDown.Value * price).ToString();
-                CreatOrderDetail();
 
             }
             OrderItem orderItem = new OrderItem();
             orderItem.Name = checkBox.Text.Split('$')[0];
             orderItem.Price = int.Parse(checkBox.Text.Split('$')[1]);
             orderItem.Quantity = (int)numericUpDown.Value;
-            Order.AddOrder(orderItem);
+            //orderItem.Total = int.Parse(totalBox.Text) + (int)numericUpDown.Value * price;
+            FlowLayoutPanel orderDetail = Order.AddOrder(orderItem);
+            //orderPanel.Controls.Add(orderDetail);//已被下面MessageHandler取代
+
+
 
             //7/14 HW: 現在我已經可以透過 Order.AddOrder(orderItem); 拿到資料流中
             //完整明細的FlowlayoutPanel 。所以作業需要將整份panel 直接清空畫面後放上去
@@ -277,62 +282,65 @@ namespace pos點餐機
             NumericUpDown numericUpDown = (NumericUpDown)sender;//跟as是一樣的，sender as NumericUpDown
             CheckBox checkBox = (CheckBox)numericUpDown.Tag;
 
+            //orderPanel.Controls.Clear();//已被下面MessageHandler取代
 
             if (numericUpDown.Value > 0)
             {
                 checkBox.Checked = true;
-                CreatOrderDetail();
+
 
             }
             else
             {
                 checkBox.Checked = false;
-                CreatOrderDetail();
+
             }
             OrderItem orderItem = new OrderItem();
             orderItem.Name = checkBox.Text.Split('$')[0];
             orderItem.Price = int.Parse(checkBox.Text.Split('$')[1]);
             orderItem.Quantity = (int)numericUpDown.Value;
-            Order.AddOrder(orderItem);
+            FlowLayoutPanel orderDetail = Order.AddOrder(orderItem);
+            //orderPanel.Controls.Add(orderDetail);//已被下面MessageHandler取代
         }
+        #region 曾經的CreatOrderDetail
+        //private void CreatOrderDetail()//已被FlowLayoutPanel orderDetail=Order.AddOrder(orderItem);取代
+        //{
 
-        private void CreatOrderDetail()
-        {
+        //    orderPanel.Controls.Clear();
 
-            orderPanel.Controls.Clear();
+        //    FlowLayoutPanel flowLayoutPanels = new FlowLayoutPanel();
+        //    flowLayoutPanels.Width = orderPanel.Width;
+        //    flowLayoutPanels.Height = 50;
+        //    flowLayoutPanels.BorderStyle = BorderStyle.FixedSingle;
 
-            FlowLayoutPanel flowLayoutPanels = new FlowLayoutPanel();
-            flowLayoutPanels.Width = orderPanel.Width;
-            flowLayoutPanels.Height = 50;
-            flowLayoutPanels.BorderStyle = BorderStyle.FixedSingle;
+        //    Label labelName = new Label();
+        //    Label labelPrice = new Label();
+        //    Label labelQuantity = new Label();
+        //    Label labelTotal = new Label();
+        //    labelName.Height = 50;
+        //    labelName.Width = 150;
+        //    labelPrice.Height = 50;
+        //    labelQuantity.Height = 50;
+        //    labelTotal.Height = 50;
+        //    labelName.Text = "品名";
+        //    labelPrice.Text = "單價";
+        //    labelQuantity.Text = "數量";
+        //    labelTotal.Text = "合計";
+        //    flowLayoutPanels.Controls.Add(labelName);
+        //    flowLayoutPanels.Controls.Add(labelPrice);
+        //    flowLayoutPanels.Controls.Add(labelQuantity);
+        //    flowLayoutPanels.Controls.Add(labelTotal);
+        //    orderPanel.Controls.Add(flowLayoutPanels);
 
-            Label labelName = new Label();
-            Label labelPrice = new Label();
-            Label labelQuantity = new Label();
-            Label labelTotal = new Label();
-            labelName.Height = 50;
-            labelName.Width = 150;
-            labelPrice.Height = 50;
-            labelQuantity.Height = 50;
-            labelTotal.Height = 50;
-            labelName.Text = "品名";
-            labelPrice.Text = "單價";
-            labelQuantity.Text = "數量";
-            labelTotal.Text = "合計";
-            flowLayoutPanels.Controls.Add(labelName);
-            flowLayoutPanels.Controls.Add(labelPrice);
-            flowLayoutPanels.Controls.Add(labelQuantity);
-            flowLayoutPanels.Controls.Add(labelTotal);
-            orderPanel.Controls.Add(flowLayoutPanels);
+        //    int total1 = Total(flowLayoutPanel1);
+        //    int total2 = Total(flowLayoutPanel2);
+        //    int total3 = Total(flowLayoutPanel3);
+        //    int total4 = Total(flowLayoutPanel4);
 
-            int total1 = Total(flowLayoutPanel1);
-            int total2 = Total(flowLayoutPanel2);
-            int total3 = Total(flowLayoutPanel3);
-            int total4 = Total(flowLayoutPanel4);
-
-            int total = total1 + total2 + total3 + total4;
-            totalBox.Text = total.ToString();
-        }
+        //    int total = total1 + total2 + total3 + total4;
+        //    totalBox.Text = total.ToString();
+        //}
+        #endregion 
 
         private void Form1_Load(object sender, EventArgs e)
         {
@@ -348,6 +356,18 @@ namespace pos點餐機
             CreateMenus(checkBoxes4, flowLayoutPanel4);
 
 
+            //MessageHandler.NotifyStockPrice(FlowLayoutPanel )
+
+            MessageHandler.OnReceivedDetailPanel += MessageHandler_OnReceivedDetailPanel;
+
+
+
+        }
+
+        private void MessageHandler_OnReceivedDetailPanel(object? sender, FlowLayoutPanel e)
+        {
+            orderPanel.Controls.Clear();
+            orderPanel.Controls.Add(e);
         }
 
 
