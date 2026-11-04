@@ -12,12 +12,11 @@ namespace pos點餐機
         public static List<OrderItem> Orders = new List<OrderItem>();
 
 
-        public static FlowLayoutPanel AddOrder(OrderItem orderItem)
+        public static void AddOrder(OrderItem orderItem, string discountType)
         {
             //7/8HW: 問G哥 LINQ的Any/Where/Frist/Last 這些是在幹嘛的 
             // 理解完之後就可以嘗試把這段程式碼改成LINQ的寫法
-            OrderItem item = null;
-            item = Orders.FirstOrDefault(x => x.Name == orderItem.Name);
+            OrderItem item = Orders.FirstOrDefault(x => x.Name == orderItem.Name);
 
             //for (int i = 0; i < Orders.Count; i++)
             //{
@@ -32,22 +31,29 @@ namespace pos點餐機
 
             //}
 
-            if (item == null)
+            if (item == null && orderItem.Quantity != 0)
             {
                 Orders.Add(orderItem);
 
             }
             else
             {
-                item.Quantity = orderItem.Quantity;
+                ////////item.Quantity = orderItem.Quantity;
 
-                if (item.Quantity == 0)
+                if (orderItem.Quantity == 0)
                 {
                     Orders.Remove(item);
                 }
+                else
+                {
+                    item.Quantity = orderItem.Quantity;
+                }
             }
 
-            return ShowPanel.CreatPanels(Orders);
+            Discount.DiscountOrder(discountType, Orders);
+
+
+            //return ShowPanel.CreatPanels(Orders);
 
 
 

@@ -40,6 +40,7 @@
             label4 = new Label();
             label5 = new Label();
             orderPanel = new FlowLayoutPanel();
+            comboBox1 = new ComboBox();
             SuspendLayout();
             // 
             // button1
@@ -141,11 +142,21 @@
             orderPanel.Size = new Size(592, 705);
             orderPanel.TabIndex = 7;
             // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "牛排買二送一", "豬排搭洋蔥圈就送紅茶一杯", "雞排買三份打85折", "魷魚排兩份350", "漢堡排搭薯條150", "雙拼排餐搭雞米花搭珍珠奶茶打7折", "任選三杯飲料送一杯(最便宜品項)", "選任意排餐就送隨機甜點一份", "牛排搭配雞塊就送薯條一份與布朗尼一片", "豬排買三份300元", "所有甜點消費滿350打8折", "全場消費滿300折50", "全場消費一律85折" });
+            comboBox1.Location = new Point(970, 740);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(242, 38);
+            comboBox1.TabIndex = 0;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(14F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1580, 807);
+            Controls.Add(comboBox1);
             Controls.Add(orderPanel);
             Controls.Add(label5);
             Controls.Add(label4);
@@ -178,5 +189,6 @@
         private Label label4;
         private Label label5;
         private FlowLayoutPanel orderPanel;
+        private ComboBox comboBox1;
     }
 }

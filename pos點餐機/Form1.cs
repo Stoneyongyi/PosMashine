@@ -97,6 +97,7 @@ namespace pos點餐機
 
             orderPanel.Controls.Clear();
 
+            #region 版本2
             FlowLayoutPanel flowLayoutPanels = new FlowLayoutPanel();
             flowLayoutPanels.Width = orderPanel.Width;
             flowLayoutPanels.Height = 50;
@@ -130,7 +131,7 @@ namespace pos點餐機
             int total = total1 + total2 + total3 + total4;
             totalBox.Text = total.ToString();
 
-
+            #endregion
 
 
 
@@ -228,7 +229,8 @@ namespace pos點餐機
             orderItem.Price = int.Parse(checkBox.Text.Split('$')[1]);
             orderItem.Quantity = (int)numericUpDown.Value;
             //orderItem.Total = int.Parse(totalBox.Text) + (int)numericUpDown.Value * price;
-            FlowLayoutPanel orderDetail = Order.AddOrder(orderItem);
+            string discountType = comboBox1.Text;
+            Order.AddOrder(orderItem, discountType);
             //orderPanel.Controls.Add(orderDetail);//已被下面MessageHandler取代
 
 
@@ -299,7 +301,8 @@ namespace pos點餐機
             orderItem.Name = checkBox.Text.Split('$')[0];
             orderItem.Price = int.Parse(checkBox.Text.Split('$')[1]);
             orderItem.Quantity = (int)numericUpDown.Value;
-            FlowLayoutPanel orderDetail = Order.AddOrder(orderItem);
+            string discountType = comboBox1.Text;
+            Order.AddOrder(orderItem, discountType);
             //orderPanel.Controls.Add(orderDetail);//已被下面MessageHandler取代
         }
         #region 曾經的CreatOrderDetail
@@ -345,10 +348,10 @@ namespace pos點餐機
         private void Form1_Load(object sender, EventArgs e)
         {
 
-            string[] checkBoxes1 = new string[] { "牛排$140", "豬排$110", "雞排$120" };
-            string[] checkBoxes2 = new string[] { "雞塊$65", "薯條$60", "洋蔥圈$45" };
-            string[] checkBoxes3 = new string[] { "紅茶$25", "綠茶$30", "奶茶$40" };
-            string[] checkBoxes4 = new string[] { "布朗尼$120", "提拉米蘇$160", "伯爵巴斯克$200" };
+            string[] checkBoxes1 = new string[] { "牛排$140", "豬排$110", "雞排$120", "魷魚$180", "漢堡排$120", "雙拼排餐$280" };
+            string[] checkBoxes2 = new string[] { "雞塊$65", "薯條$60", "洋蔥圈$45", "雞米花$55", "蘋果派$45", "炸雞腿$60" };
+            string[] checkBoxes3 = new string[] { "紅茶$25", "綠茶$25", "奶茶$25", "芒果冰沙$90", "珍珠奶茶$45" };
+            string[] checkBoxes4 = new string[] { "布朗尼$120", "提拉米蘇$160", "伯爵巴斯克$200", "千層蛋糕$180" };
 
             CreateMenus(checkBoxes1, flowLayoutPanel1);
             CreateMenus(checkBoxes2, flowLayoutPanel2);
