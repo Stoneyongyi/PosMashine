@@ -68,6 +68,8 @@ namespace pos點餐機
                 condition = new 全場消費一律85折(orderItems);
             }
 
+
+
             return condition;
         }
     }
